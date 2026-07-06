@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.ehcache.org/v3"
+        xsi:schemaLocation="
+            http://www.ehcache.org/v3 
+            http://www.ehcache.org/schema/ehcache-core-3.0.xsd">
+
+    <!-- Default cache template -->
+    <cache-template name="defaultTemplate">
+        <key-type>java.lang.String</key-type>
+        <value-type>java.lang.Object</value-type>
+        <expiry>
+            <ttl unit="hours">2</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">100</heap>
+            <offheap unit="MB">10</offheap>
+        </resources>
+    </cache-template>
+
+    <!-- Restaurant cache - frequently accessed restaurant data -->
+    <cache alias="restaurants" uses-template="defaultTemplate">
+        <key-type>java.lang.Long</key-type>
+        <value-type>com.fooddelivery.dto.RestaurantDTO</value-type>
+        <expiry>
+            <ttl unit="hours">4</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">200</heap>
+            <offheap unit="MB">20</offheap>
+        </resources>
+    </cache>
+
+    <!-- Menu cache - menu items and categories -->
+    <cache alias="menus" uses-template="defaultTemplate">
+        <key-type>java.lang.Long</key-type>
+        <value-type>java.util.List</value-type>
+        <expiry>
+            <ttl unit="hours">6</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">500</heap>
+            <offheap unit="MB">30</offheap>
+        </resources>
+    </cache>
+
+    <!-- User cache - user profile data -->
+    <cache alias="users" uses-template="defaultTemplate">
+        <key-type>java.lang.Long</key-type>
+        <value-type>com.fooddelivery.dto.UserDTO</value-type>
+        <expiry>
+            <ttl unit="hours">1</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">300</heap>
+            <offheap unit="MB">15</offheap>
+        </resources>
+    </cache>
+
+    <!-- Order cache - active order data -->
+    <cache alias="orders" uses-template="defaultTemplate">
+        <key-type>java.lang.Long</key-type>
+        <value-type>com.fooddelivery.dto.OrderDTO</value-type>
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">150</heap>
+            <offheap unit="MB">25</offheap>
+        </resources>
+    </cache>
+
+    <!-- Search results cache -->
+    <cache alias="searchResults">
+        <key-type>java.lang.String</key-type>
+        <value-type>java.util.List</value-type>
+        <expiry>
+            <ttl unit="minutes">15</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">100</heap>
+            <offheap unit="MB">10</offheap>
+        </resources>
+    </cache>
+
+    <!-- Cuisine cache - cuisine data -->
+    <cache alias="cuisines">
+        <key-type>java.lang.String</key-type>
+        <value-type>java.util.List</value-type>
+        <expiry>
+            <ttl unit="hours">24</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">50</heap>
+            <offheap unit="MB">5</offheap>
+        </resources>
+    </cache>
+
+    <!-- Configuration cache - application settings -->
+    <cache alias="configuration">
+        <key-type>java.lang.String</key-type>
+        <value-type>java.lang.String</value-type>
+        <expiry>
+            <ttl unit="hours">12</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">50</heap>
+            <offheap unit="MB">2</offheap>
+        </resources>
+    </cache>
+
+</config>
